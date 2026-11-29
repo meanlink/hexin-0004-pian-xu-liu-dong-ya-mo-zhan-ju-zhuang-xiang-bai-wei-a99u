@@ -43,6 +43,26 @@
 .seal-slip h3 { margin-top: .6rem }
 .seal-slip dt { border-top: 1px solid var(--line) }
 .seal-slip dd { margin-bottom: .4rem }
+.loose-site { margin-bottom: 1.2rem }
+.loose-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(17rem,100%),1fr)); gap: .8rem }
+.loose-card { background: var(--surface); border: 1px solid var(--line); border-left: .32rem solid var(--accent); padding: .8rem; display: grid; gap: .55rem; align-content: start }
+.loose-card.state-pending { border-left-color: var(--clay) }
+.loose-card.state-withdrawn { opacity: .72 }
+.loose-measures { margin: 0 }
+.loose-score { display: flex; gap: 1rem; flex-wrap: wrap; margin: 0; padding: .55rem .65rem; background: var(--paper); border: 1px solid var(--line) }
+.loose-score dt { color: var(--muted); font-size: .82rem }
+.loose-score dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums }
+.loose-reason { margin: 0; color: var(--error); font-size: .9rem }
+.loose-owner { margin: 0; font-weight: 600 }
+.loose-claimed, .loose-confirmed { background: var(--olive) }
+.loose-pending { background: var(--clay) }
+.loose-withdrawn { background: var(--line) }
+.confirm-line { display: flex; gap: .6rem; flex-wrap: wrap; align-items: end }
+.confirm-line label { flex: 1 1 11rem }
+.loose-link { text-decoration: none; color: inherit }
+.loose-link:hover .tag { outline: 1px solid var(--accent) }
+.inline-action { padding: .12rem .5rem; font-size: .8em; background: transparent; color: var(--accent) }
+.form-rail .hint { margin: 0; color: var(--muted); font-size: .84rem }
 @media (max-width: 767px) {
   .bench { grid-template-columns: 1fr }
   .slot .measures { display: flex; flex-wrap: wrap }

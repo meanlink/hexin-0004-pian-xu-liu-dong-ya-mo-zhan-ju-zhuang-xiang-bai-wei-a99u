@@ -26,8 +26,12 @@ def insert(db, table, columns, row):
 
 
 def all_casts(db):
-    return db.all("""SELECT c.*, s.state AS fill_state, s.slot_code
-                     FROM teaching_casts c LEFT JOIN fill_seals s ON c.code=s.cast_code
+    return db.all("""SELECT c.*, s.state AS fill_state, s.slot_code,
+                            l.code AS loose_owner, l.site AS loose_site, l.state AS loose_state
+                     FROM teaching_casts c
+                     LEFT JOIN fill_seals s ON c.code=s.cast_code
+                     LEFT JOIN loose_finds l ON c.code=l.claimed_cast
+                          AND l.state IN ('claimed','confirmed')
                      ORDER BY c.code""")
 
 

@@ -9,8 +9,8 @@
 | 角色 | 主要页面 | 权限和动作 |
 |---|---|---|
 | 查阅 | 目录、切面、封签 | 查尺寸、当前箱位及接箱单 |
-| 操作员 | 目录、形态比对 | 登记复制件、触发模型、占槽 |
-| 负责人 | 切面、封签交接 | 所有操作员权限，登记托槽、封箱及拆箱 |
+| 操作员 | 目录、形态比对、散件认领 | 登记复制件、触发模型、占槽、按场次登记收场散件 |
+| 负责人 | 切面、封签交接、散件认领 | 所有操作员权限，登记托槽、封箱拆箱、核认与撤回散件归属 |
 
 ## 09:00 讲座前后
 
@@ -48,12 +48,18 @@ docker compose exec -T backend python -m scripts.seed_demo
 
 服务为 frontend、backend、worker、db 和 redis。三类命名卷分别保存 MySQL、Redis、共享产物。使用 `docker compose down` 可停栈并保留卷。移除演示数据时增加 `-v`。本地开发可编辑 `backend/castfit/` 和 `frontend/pages/`，随后运行 `docker compose up -d --build`，用 `docker compose logs -f backend worker` 观察请求。环境变量及默认端口见 `.env.example`，`SEED_DEMO=false` 可关闭演示 seed，`JWT_SECRET`、`DEMO_PASSWORD`、`DB_PASSWORD` 管理本地凭据。Redis 记录计算状态 24 小时。
 
+## 收场散件认领
+
+巡讲收场捡到无号签教具时，操作员在「散件认领」页按场次登记，每件给出三到四道卡尺读数（净重缺失，可空一道尺寸）。后端只在散件与同向目录件共同量到的尺寸上，按同向目录件总体做 z-score 标准化，再取欧氏距离，因此三道或四道读数的散件都能与同一目录基准比较。
+
+自动认领同时满足三条才成立：最近目录件距离不超过 `LOOSE_DISTANCE_LIMIT`（默认 1.5 个标准化单位）、对第二名的领先分差不小于 `LOOSE_LEAD_MARGIN`（默认 0.25）、且该目录件在同场没有被其他散件有效认领。任一不满足则留在「待核认」并记录原因（距离超限、分差不足、撞号或同向样本不足）。已自动认领的目录件仍参与全部比对，撞号散件不会抢占，只等负责人核认。同场一个目录件至多一件有效归属，数据库唯一索引兜底，两件散件同时提交也只有一件入账。负责人可在目录页查看归属，并在散件页核认到任意同向目录件或撤回认领；撤回释放目录件，散件按原单重新提交只更新原记录、不重复入账，若目录件已有新归属则保持待核认，不会覆盖。
+
 ## 计算与数据
 
 训练取当前方向、按编号排序的测绘记录，以四个几何尺寸和净重标准化，完整 SVD 拟合 2 个主成分。托槽目标向量用切面净空减缓冲和 80% 承重表示。在同一空间取欧氏距离，重建残差为标准化五维的 RMSE。少于四件同向训练件或矩阵秩小于 2 即中止。尺寸、承重、方向及槽位占用由后端重新校验。演示数据和排序逐次可复现，适用范围是合成教具摆位。
 
-- `backend/migrations/` 保存三个业务表和外键，`backend/castfit/` 保存量测、PCA、目录和封签逻辑。
-- `frontend/cast-api.js` 封装 API，`frontend/pages/` 按测绘、切面、比对和交接组织。
+- `backend/migrations/` 保存业务表和外键（含散件表 `loose_finds` 与同场归属唯一索引），`backend/castfit/` 保存量测、PCA、目录、封签和散件认领逻辑（`loose_match.py` 为纯计算，`loose.py` 为路由与事务）。
+- `frontend/cast-api.js` 封装 API，`frontend/pages/` 按测绘、切面、比对、散件和交接组织。
 - 角色和任务枚举见 `backend/infra/roles.py`、`frontend/session.js`。方向和封签状态见 `backend/castfit/geometry.py`、`backend/migrations/`、`backend/castfit/seals.py`、`frontend/fixtures.js`。
 
 MIT，见 LICENSE。

@@ -9,6 +9,8 @@ x-platform: &platform
     SEED_DEMO: ${SEED_DEMO:-true}
     DEMO_PASSWORD: ${DEMO_PASSWORD:-Demo2026!}
     JWT_SECRET: ${JWT_SECRET:-hexin-demo-jwt-key-change-before-deployment}
+    LOOSE_DISTANCE_LIMIT: ${LOOSE_DISTANCE_LIMIT:-1.5}
+    LOOSE_LEAD_MARGIN: ${LOOSE_LEAD_MARGIN:-0.25}
   volumes:
     - artifacts:/artifacts
 services:

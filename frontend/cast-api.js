@@ -15,3 +15,10 @@ export const casts = {
   stage: body => post('/seals', body),
   changeSeal: (code, action) => post('/seals/' + encodeURIComponent(code) + '/' + action)
 };
+
+export const loose = {
+  list: () => api('/loose'),
+  register: body => post('/loose', body),
+  confirm: (code, cast_code) => post('/loose/' + encodeURIComponent(code) + '/confirm', {cast_code}),
+  withdraw: code => post('/loose/' + encodeURIComponent(code) + '/withdraw')
+};

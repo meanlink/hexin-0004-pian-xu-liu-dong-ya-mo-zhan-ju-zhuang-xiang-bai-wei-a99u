@@ -7,6 +7,11 @@ def put(db, table, columns, values):
         insert(db, table, columns, row)
 
 
+LOOSE_COLUMNS = ("code", "site", "jaw", "span_mm", "depth_mm", "crown_mm", "heel_mm",
+                 "state", "claimed_cast", "nearest_cast", "nearest_distance",
+                 "lead_gap", "pending_reason")
+
+
 def seed(db):
     for row in (
         ("E-12", "左弓拥挤示教", "L", 52, 39, 18, 14, 80),
@@ -33,5 +38,16 @@ def seed(db):
         ("SEAL-E-21", "E-21", "R-A4", None, "sealed", "北枝流动讲座 09:00"))
     put(db, "fill_seals", SEAL_COLUMNS,
         ("SEAL-E-14", "E-14", "L-A2", None, "staged", "东城职校 14:30"))
+    # 收场散件：自动认领、撞号待核认、已撤回各一件
+    for row in (
+        ("L-001", "东城职校 14:30", "L", 52.2, 39.1, 18.0, 14.1,
+         "claimed", "E-12", "E-12", 0.1311, 1.961, None),
+        ("L-002", "东城职校 14:30", "L", 52.1, 39.0, 18.1, None,
+         "pending", None, "E-12", 0.0859, 0.9682,
+         "最近目录件在同场已被其他散件认领，待负责人核认"),
+        ("L-003", "北枝流动讲座 09:00", "R", 51.1, 44.8, 18.0, 12.2,
+         "withdrawn", None, "E-23", 0.1542, 2.3514, None),
+    ):
+        put(db, "loose_finds", LOOSE_COLUMNS, row)
     return {table: db.one(f"SELECT COUNT(*) AS n FROM {table}")["n"]
-            for table in ("teaching_casts", "foam_slots", "fill_seals")}
+            for table in ("teaching_casts", "foam_slots", "fill_seals", "loose_finds")}

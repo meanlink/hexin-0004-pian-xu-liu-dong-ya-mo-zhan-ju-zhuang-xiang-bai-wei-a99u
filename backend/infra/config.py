@@ -10,3 +10,5 @@ JWT_SECRET = os.getenv("JWT_SECRET", "hexin-demo-jwt-key-change-before-deploymen
 DEMO_PASSWORD = os.getenv("DEMO_PASSWORD", "Demo2026!")
 SEED_DEMO = os.getenv("SEED_DEMO", "true").lower() == "true"
 APP_NAME = os.getenv("APP_NAME", "hexin-local")
+LOOSE_DISTANCE_LIMIT = float(os.getenv("LOOSE_DISTANCE_LIMIT", "1.5"))
+LOOSE_LEAD_MARGIN = float(os.getenv("LOOSE_LEAD_MARGIN", "0.25"))

@@ -5,6 +5,9 @@ export const dimensions = Object.freeze([
 ]);
 export const jawLabels = Object.freeze({L: '左弓', R: '右弓'});
 export const sealLabels = Object.freeze({staged: '待封箱', sealed: '已封箱', released: '已拆箱'});
+export const looseLabels = Object.freeze({
+  pending: '待核认', claimed: '已自动认领', confirmed: '负责人已核认', withdrawn: '已撤回'
+});
 
 export function measures(row) {
   return '<dl class="measures">' + dimensions.map(([key, title]) =>

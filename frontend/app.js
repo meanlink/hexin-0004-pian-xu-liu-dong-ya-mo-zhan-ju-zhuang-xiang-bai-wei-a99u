@@ -2,6 +2,7 @@ import {catalogue} from './pages/catalogue.js';
 import {slots} from './pages/slots.js';
 import {fit} from './pages/fit.js';
 import {manifest} from './pages/manifest.js';
+import {loosePage} from './pages/loose.js';
 
 export default {
   title: '片序 · 流动牙模展具装箱摆位',
@@ -10,6 +11,7 @@ export default {
     {id: 'catalogue', title: '复制件目录', render: catalogue},
     {id: 'slots', title: '托槽切面', render: slots},
     {id: 'fit', title: '形态比对', render: fit},
+    {id: 'loose', title: '散件认领', render: loosePage},
     {id: 'manifest', title: '封签交接', render: manifest}
   ]
 };
